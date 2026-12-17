@@ -15,6 +15,17 @@ class DetailPage extends StatefulWidget {
 class _DetailPageState extends State<DetailPage> {
   late Future<RecipeModel> recipeFuture;
 
+  static const _sectionStyle = TextStyle(
+    fontSize: 21,
+    fontWeight: FontWeight.bold,
+    color: Color(0xFFC2521F),
+  );
+  static const _bodyStyle = TextStyle(
+    fontSize: 16,
+    height: 1.5,
+    color: Color(0xFF3B2A22),
+  );
+
   @override
   Widget build(BuildContext context) {
     final args = ModalRoute.of(context)!.settings.arguments as RecipeArgs;
@@ -38,34 +49,67 @@ class _DetailPageState extends State<DetailPage> {
 
           final recipe = snapshot.data!;
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(016),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Center(child: Image.network(recipe.image!, height: 220)),
+                Center(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24),
+                    child: Image.network(recipe.image!, height: 240),
+                  ),
+                ),
+                const SizedBox(height: 20),
                 Text(
                   recipe.name!,
                   style: const TextStyle(
                     fontSize: 28,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF3B2A22),
                   ),
                 ),
-                Text("${recipe.cuisine} • ${recipe.difficulty}"),
+                const SizedBox(height: 6),
                 Text(
-                  "${recipe.prepTimeMinutes} min | ${recipe.servings} porzioni | ${recipe.rating}",
+                  "${recipe.cuisine} • ${recipe.difficulty}",
+                  style: const TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF8A6F62),
+                  ),
                 ),
-                const Text(
-                  "Ingredienti",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                const SizedBox(height: 14),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFCE6D8),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    "${recipe.prepTimeMinutes} min | ${recipe.servings} porzioni | ${recipe.rating}",
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF8F3A12),
+                    ),
+                  ),
                 ),
+                const SizedBox(height: 26),
+                const Text("Ingredienti", style: _sectionStyle),
+                const SizedBox(height: 8),
                 for (int i = 0; i < recipe.ingredients!.length; i++)
-                  Text("• ${recipe.ingredients![i]}"),
-                const Text(
-                  "Preparazione",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
+                  Text("• ${recipe.ingredients![i]}", style: _bodyStyle),
+                const SizedBox(height: 26),
+                const Text("Preparazione", style: _sectionStyle),
+                const SizedBox(height: 8),
                 for (int i = 0; i < recipe.instructions!.length; i++)
-                  Text("${i + 1}. ${recipe.instructions![i]}"),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Text(
+                      "${i + 1}. ${recipe.instructions![i]}",
+                      style: _bodyStyle,
+                    ),
+                  ),
+                const SizedBox(height: 16),
               ],
             ),
           );

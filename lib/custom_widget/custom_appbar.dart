@@ -8,8 +8,22 @@ class CustomAppbar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(exTitle),
-      backgroundColor: Colors.orange,
+      title: Text(
+        exTitle,
+        style: const TextStyle(fontWeight: FontWeight.w600, letterSpacing: 0.3),
+      ),
+      centerTitle: true,
+      foregroundColor: Colors.white,
+      backgroundColor: Colors.transparent,
+      flexibleSpace: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFC2521F), Color(0xFFE8743B)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+      ),
     );
   }
 

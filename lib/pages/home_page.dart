@@ -12,32 +12,59 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppbar(exTitle: "Recipe Explorer"),
-      body: Padding(
-        padding: const EdgeInsets.all(32.0),
-        child: Center(
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(32.0),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset(
-                'assets/images/logo.png',
-                width: 256,
-                fit: BoxFit.contain,
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(32),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x22C2521F),
+                      blurRadius: 30,
+                      offset: Offset(0, 12),
+                    ),
+                  ],
+                ),
+                child: Image.asset(
+                  'assets/images/logo.png',
+                  width: 216,
+                  fit: BoxFit.contain,
+                ),
               ),
-              const Text("Recipe Explorer", style: TextStyle(fontSize: 32)),
+              const SizedBox(height: 32),
+              const Text(
+                "Recipe Explorer",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF3B2A22),
+                ),
+              ),
+              const SizedBox(height: 8),
               const Text(
                 "Scopri nuove ricette",
-                style: TextStyle(fontSize: 16),
+                style: TextStyle(fontSize: 17, color: Color(0xFF8A6F62)),
               ),
+              const SizedBox(height: 32),
               ElevatedButton(
                 onPressed: () {
                   openPage(context, RecipePage.route);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 31, 31, 31),
+                  backgroundColor: const Color(0xFFC2521F),
                   foregroundColor: Colors.white,
-                  minimumSize: const Size(256, 48),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8),
+                  elevation: 3,
+                  minimumSize: const Size(256, 54),
+                  shape: const StadiumBorder(),
+                  textStyle: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 child: const Text("Esplora le ricette >"),
@@ -46,9 +73,15 @@ class HomePage extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: const Padding(
-        padding: EdgeInsets.all(12),
-        child: Text("Recipe Explorer • v1.0", textAlign: TextAlign.center),
+      bottomNavigationBar: const SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(12),
+          child: Text(
+            "Recipe Explorer • v1.0",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 12, color: Color(0xFF8A6F62)),
+          ),
+        ),
       ),
     );
   }
