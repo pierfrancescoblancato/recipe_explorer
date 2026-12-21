@@ -1,14 +1,16 @@
-# 🍝 Recipe Explorer
+# Recipe Explorer
 
-[🇬🇧 English](#-english) | [🇮🇹 Italiano](#-italiano)
+🇬🇧 [English](#-english) · 🇮🇹 [Italiano](#-italiano)
 
 ---
 
 ## 🇬🇧 English
 
+### Description
+
 A **Flutter** project that lets you browse a list of recipes and open each one to see how to prepare it. All data and images are fetched from the [DummyJSON](https://dummyjson.com/docs/recipes) API.
 
-### ✨ Features
+### Features
 
 - **Home** with logo, short introduction and access to the recipe list
 - **Recipe list** with image, name, cuisine and preparation time
@@ -16,14 +18,14 @@ A **Flutter** project that lets you browse a list of recipes and open each one t
 - **Loading, error and success states** handled with `FutureBuilder`
 - **Centralized routing** with `onGenerateRoute`, passing the recipe ID through `RecipeArgs`
 
-### 🛠️ Tech stack
+### Tech stack
 
 - [Flutter](https://flutter.dev) and [Dart](https://dart.dev)
 - Material Design
 - [http](https://pub.dev/packages/http) for REST calls
 - `dart:convert` for JSON parsing
 
-### 📂 Project structure
+### Project structure
 
 ```text
 lib/
@@ -45,7 +47,24 @@ lib/
     └── open_page.dart               # Navigation helper
 ```
 
-### 🧭 Routes
+### Requirements
+
+[Flutter SDK](https://docs.flutter.dev/get-started/install) with Dart 3.13.4 or newer, Chrome or a device, and an Internet connection.
+
+### Installation and usage
+
+```bash
+git clone https://github.com/pierfrancescoblancato/recipe_explorer.git
+cd recipe_explorer
+flutter pub get
+flutter run -d chrome
+```
+
+The repository includes only the web platform. To run on Android or iOS, first run `flutter create .`.
+
+### How it works
+
+#### Routes
 
 | Route            | Screen       | Arguments        |
 | ---------------- | ------------ | ---------------- |
@@ -53,44 +72,32 @@ lib/
 | `/recipes`       | `RecipePage` | none             |
 | `/recipe-detail` | `DetailPage` | `RecipeArgs(id)` |
 
-### 🌐 API
+#### API
 
 | Method | Endpoint                                 | Description        |
 | ------ | ---------------------------------------- | ------------------ |
 | `GET`  | `https://dummyjson.com/recipes?limit=15` | List of 15 recipes |
 | `GET`  | `https://dummyjson.com/recipes/{id}`     | Recipe by ID       |
 
-### 🚀 Getting started
+### Notes and known issues
 
-You need the [Flutter SDK](https://docs.flutter.dev/get-started/install), an emulator or physical device, and an Internet connection.
+- The list is limited to 15 recipes.
+- The detail page requests the recipe again every time the widget is rebuilt.
+- The app interface is in Italian; recipe content from the API is in English.
 
-1. Clone the repository and enter the project folder:
-   ```bash
-   git clone <REPOSITORY_URL>
-   cd <FOLDER_NAME>
-   ```
-2. Install the dependencies:
-   ```bash
-   flutter pub get
-   ```
-3. Run the app:
-   ```bash
-   flutter run
-   ```
+### License
 
-### 👤 Author
-
-**Pierfrancesco Blancato**
-
-_Built as a practical Flutter development test._
+Educational project.
 
 ---
 
 ## 🇮🇹 Italiano
 
+### Descrizione
+
 Un progetto **Flutter** che permette di sfogliare un elenco di ricette e aprire ciascuna per scoprire come prepararla. Tutti i dati e le immagini arrivano dalle API di [DummyJSON](https://dummyjson.com/docs/recipes).
 
-### ✨ Funzionalità
+### Funzionalità
 
 - **Home** con logo, breve introduzione e accesso all'elenco delle ricette
 - **Lista ricette** con immagine, nome, cucina e tempo di preparazione
@@ -98,14 +105,14 @@ Un progetto **Flutter** che permette di sfogliare un elenco di ricette e aprire 
 - **Stati di caricamento, errore e successo** gestiti con `FutureBuilder`
 - **Routing centralizzato** con `onGenerateRoute` e passaggio dell'ID tramite `RecipeArgs`
 
-### 🛠️ Tecnologie
+### Tecnologie
 
 - [Flutter](https://flutter.dev) e [Dart](https://dart.dev)
 - Material Design
 - [http](https://pub.dev/packages/http) per le chiamate REST
 - `dart:convert` per il parsing JSON
 
-### 📂 Struttura del progetto
+### Struttura del progetto
 
 ```text
 lib/
@@ -127,7 +134,24 @@ lib/
     └── open_page.dart               # Helper di navigazione
 ```
 
-### 🧭 Rotte
+### Requisiti
+
+[Flutter SDK](https://docs.flutter.dev/get-started/install) con Dart 3.13.4 o successivo, Chrome o un dispositivo, e una connessione a Internet.
+
+### Installazione e avvio
+
+```bash
+git clone https://github.com/pierfrancescoblancato/recipe_explorer.git
+cd recipe_explorer
+flutter pub get
+flutter run -d chrome
+```
+
+Il repository include solo la piattaforma web. Per Android o iOS esegui prima `flutter create .`.
+
+### Come funziona
+
+#### Rotte
 
 | Rotta            | Schermata    | Argomenti        |
 | ---------------- | ------------ | ---------------- |
@@ -135,33 +159,29 @@ lib/
 | `/recipes`       | `RecipePage` | nessuno          |
 | `/recipe-detail` | `DetailPage` | `RecipeArgs(id)` |
 
-### 🌐 API
+#### API
 
 | Metodo | Endpoint                                 | Descrizione          |
 | ------ | ---------------------------------------- | -------------------- |
 | `GET`  | `https://dummyjson.com/recipes?limit=15` | Elenco di 15 ricette |
 | `GET`  | `https://dummyjson.com/recipes/{id}`     | Dettaglio per ID     |
 
-### 🚀 Avvio
+### Note e problemi noti
 
-Ti servono il [Flutter SDK](https://docs.flutter.dev/get-started/install), un emulatore o dispositivo fisico e una connessione a Internet.
+- L'elenco è limitato a 15 ricette.
+- La pagina di dettaglio richiede di nuovo la ricetta a ogni ricostruzione del widget.
+- L'interfaccia è in italiano; i contenuti delle ricette arrivano in inglese.
 
-1. Clona la repository ed entra nella cartella del progetto:
-   ```bash
-   git clone <URL_REPOSITORY>
-   cd <NOME_CARTELLA>
-   ```
-2. Installa le dipendenze:
-   ```bash
-   flutter pub get
-   ```
-3. Avvia l'app:
-   ```bash
-   flutter run
-   ```
+### Licenza
 
-### 👤 Autore
+Progetto didattico.
+
+---
+
+## Contacts · Contatti
 
 **Pierfrancesco Blancato**
 
-_Progetto realizzato come prova pratica di sviluppo Flutter._
+- 📧 Email: [pierfrancescoblancato@gmail.com](mailto:pierfrancescoblancato@gmail.com)
+- 💼 LinkedIn: [pierfrancesco-blancato](https://www.linkedin.com/in/pierfrancesco-blancato/)
+- 🐙 GitHub: [pierfrancescoblancato](https://github.com/pierfrancescoblancato)
